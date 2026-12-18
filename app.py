@@ -194,6 +194,7 @@ body{font-family:'Inter',-apple-system,'PingFang TC','Microsoft JhengHei',sans-s
 .hero .meta-line{margin-top:28px;font-size:13px;color:var(--grey);letter-spacing:.04em}
 .radar,.orb{display:none}
 .cat-switch{display:flex;gap:10px;justify-content:center;margin:0;flex-wrap:wrap;padding:16px 0 16px}
+.terrain-wrap .js-plotly-plot,.terrain-wrap .plot-container,.terrain-wrap canvas,.terrain-wrap .gl-container{touch-action:pan-y !important}
 .sticky-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);margin-top:18px;border-bottom:1px solid #e5e5e0}
 .tab-row{display:flex}
 .tab-btn{flex:1;height:44px;font-size:15px;background:#f4f4f2;border:none;border-bottom:2px solid transparent;cursor:pointer;color:#333}
@@ -596,7 +597,7 @@ def terrain_figure(rankings):
     fig.update_layout(
         height=380, margin=dict(l=0, r=0, t=10, b=0),
         paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#666666", family="Inter"),
-        scene=dict(xaxis_title="便宜指數", yaxis_title="週漲跌 %",
+        scene=dict(dragmode=False, xaxis_title="便宜指數", yaxis_title="週漲跌 %",
                    zaxis_title="交易量（對數）",
                    camera=dict(eye=dict(x=1.5, y=-1.4, z=0.9)),
                    xaxis=dict(backgroundcolor="rgba(0,0,0,0)"),
@@ -794,9 +795,12 @@ def build_app(demo: bool) -> Dash:
         return [
             html.H2("價格地形（3D）"),
             html.Div("每個點是一種品項：越靠左越便宜、越靠上漲越快、越高交易量越大。"
-                     "可拖曳旋轉、雙指縮放。", className="sub-note"),
-            html.Div(dcc.Graph(figure=terrain_figure(cat_rankings),
-                               config={"displayModeBar": False}), className="card"),
+                     "固定視角，點按圓點看品項。", className="sub-note"),
+            html.Div([
+                dcc.Graph(figure=terrain_figure(cat_rankings),
+                          config={"displayModeBar": False, "scrollZoom": False,
+                                  "doubleClick": False}),
+            ], className="card terrain-wrap"),
             html.H2(f"本週便宜榜（{label}）"),
             html.Div("便宜指數 = 近7日均價 ÷ 基準中位數，越低越划算。", className="sub-note"),
             *([rank_card(r) for r in cat_rankings[:10]] or
