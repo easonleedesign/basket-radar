@@ -185,6 +185,8 @@ FLOWER_KEYWORDS = ["菊", "玫瑰", "百合", "蘭花", "向日葵", "滿天星"
                    "黑種草",
                    "龍文蘭"]
 MIN_RECENT_VOLUME_KG = 20000
+MEAT_FISH_KEYWORDS = ["魚","鯛","鱸","鯧","魠","透抽","魷魚","蝦","蟹","蛤","牡蠣","毛豬","白肉雞","雞蛋"]
+MIN_MEAT_FISH_VOLUME_KG = 500
 MIN_BASELINE_DAYS = 20
 MAX_PLAUSIBLE_PRICE = 1000.0
 
@@ -236,7 +238,8 @@ def compute_rankings(daily: dict, as_of: date) -> list:
     results = []
     for crop, days in daily.items():
         recent_price, recent_vol, recent_days = weighted_avg(days, recent_start, as_of)
-        if recent_price is None or recent_vol < MIN_RECENT_VOLUME_KG:
+        min_vol = MIN_MEAT_FISH_VOLUME_KG if any(k in crop for k in MEAT_FISH_KEYWORDS) else MIN_RECENT_VOLUME_KG
+        if recent_price is None or recent_vol < min_vol:
             continue
         baseline_prices = [p for d_str, (p, _v) in days.items()
                            if base_start <= date.fromisoformat(d_str) <= base_end]

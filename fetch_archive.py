@@ -10,7 +10,8 @@
 用法：
   python3 fetch_archive.py --validate          # 資料驗證：近7日 + 90天前單日歷史查詢
   python3 fetch_archive.py --daily             # 每日存檔：抓近4日、寫入 SQLite（冪等，可重跑）
-  python3 fetch_archive.py --backfill 90       # 回補過去 90 天歷史（逐週分段抓取）
+  python3 fetch_archive.py --backfill 90       # 回補過去 90 天歷史（蔬果逐週、肉魚只抓一次）
+  python3 fetch_archive.py --backfill-meat-fish 90  # 只回補肉魚蛋（蔬果已回補時用這個，快很多）
   python3 fetch_archive.py --self-test         # 離線自我測試，不連網
 
 排程建議（本機或台灣網路環境 cron，每日 13:00 與 23:00 各跑一次 --daily）：
@@ -49,6 +50,7 @@ RAW_DIR = Path(__file__).parent / "data" / "raw"
 ALIASES = {
     "甘藍": "高麗菜",
     "包心白菜": "大白菜",
+    "包心白": "大白菜",
     "青江白菜": "青江菜",
     "蕹菜": "空心菜",
     "萵苣菜": "萵苣",
@@ -187,6 +189,176 @@ def normalize(rows: list) -> list:
     return out
 
 
+
+# ---------- 肉類/魚類 ----------
+FISH_WHITELIST = ["午仔魚","黑鯛","金目鱸","肉魚","黃花","白帶魚","吳郭魚","虱目魚","虱目魚肚",
+ "黑鯧","白鯧","白北","土魠","加州鱸","狗母","透抽","魷魚","蝦","蟹","蛤","牡蠣","鮭魚","鯖魚",
+ "秋刀魚","鰻魚","石斑","龍膽","紅目鰱","剝皮魚","金線魚","馬頭魚","旗魚","鮪魚","鯊魚","海鱺","烏魚","虱目"]
+BASE_URL = "https://data.moa.gov.tw/Service/OpenData/FromM/"
+
+def parse_roc_compact(s: str) -> date:
+    s = s.strip()
+    return date(int(s[:3]) + 1911, int(s[3:5]), int(s[5:7]))
+
+def _rec(trade_date, code, raw, name, market, avg, volume, high=0, mid=0, low=0):
+    return {"trade_date": trade_date, "crop_code": code, "crop_name_raw": raw,
+            "crop_name": name, "market_code": market, "market_name": market,
+            "price_high": high, "price_mid": mid, "price_low": low,
+            "price_avg": avg, "volume_kg": volume, "is_closed": 1 if avg == 0 else 0}
+
+def roc_compact(d: date) -> str:
+    """西元日期轉民國緊湊格式 1151218（魚類端點只吃這種，帶點格式會回空）。"""
+    return f"{d.year - 1911}{d.month:02d}{d.day:02d}"
+
+
+def _get_csv_page(session, url, params, label):
+    """抓一頁 CSV，逾時/連線錯誤自動重試 2 次；每步都印出來，不會看起來沒反應。"""
+    last_err = None
+    for attempt in range(3):
+        try:
+            r = session.get(url, params=params, timeout=60)
+            r.raise_for_status()
+            return list(csv.DictReader(io.StringIO(r.content.decode("utf-8-sig"))))
+        except Exception as e:  # requests 例外型別不一，統一重試
+            last_err = e
+            print(f"  {label} 第 {attempt + 1} 次失敗（{type(e).__name__}），重試中…", flush=True)
+            time.sleep(2)
+    raise last_err
+
+
+def _fetch_pages(session, url, base_params, start, label):
+    """分頁抓取直到涵蓋 start 為止。
+
+    2026-12-18 實測：農業部單頁上限 9999 筆，$top/$skip 分頁有效，
+    資料由新到舊排列。所以只要某頁最舊日期已早於 start 就停，
+    不需要（也不能）無條件抓滿 20 頁——舊版就是這樣慢到像沒反應。
+    """
+    rows, skip = [], 0
+    for page_no in range(1, 21):
+        page = _get_csv_page(session, url,
+                             {**base_params, "$top": 9999, "$skip": skip}, label)
+        rows.extend(page)
+        dates = []
+        for r in page:
+            try:
+                dates.append(parse_roc_compact(r["交易日期"]))
+            except (KeyError, ValueError, IndexError):
+                pass
+        span = f"{min(dates)} ~ {max(dates)}" if dates else "無日期"
+        print(f"  {label} 第 {page_no} 頁：{len(page)} 筆（{span}）", flush=True)
+        if len(page) < 9999 or (dates and min(dates) < start):
+            break
+        skip += 9999
+    return rows
+
+
+def fetch_fish(session, start, end):
+    # 魚類端點日期要用緊湊格式 1151215；帶點格式 115.12.15 會回空（2026-12-18 實測）
+    rows = _fetch_pages(session, BASE_URL + "AquaticTransData.aspx", {
+        "FOTT": "CSV", "IsTransData": "1",
+        "StartDate": roc_compact(start), "EndDate": roc_compact(end)}, start, "魚類")
+    out = []
+    for r in rows:
+        name = (r.get("魚貨名稱") or "").strip()
+        if not any(w in name for w in FISH_WHITELIST): continue
+        try:
+            d = parse_roc_compact(r["交易日期"])
+            if not (start <= d <= end): continue
+            out.append(_rec(d.isoformat(),
+                "FISH" + (r.get("品種代碼") or ""), name, name,
+                (r.get("市場名稱") or "").strip(), float(r.get("平均價") or 0),
+                float(r.get("交易量") or 0), float(r.get("上價") or 0),
+                float(r.get("中價") or 0), float(r.get("下價") or 0)))
+        except (KeyError, ValueError):
+            continue
+    return out
+
+def fetch_hog(session, start, end):
+    # 毛豬端點忽略 StartDate/EndDate（2026-12-18 實測：帶不帶都回同樣 9999 筆），
+    # 第一頁就涵蓋近 22 個月，所以分頁到涵蓋 start 就停，通常一頁搞定，再於程式內篩日期。
+    rows = _fetch_pages(session, BASE_URL + "AnimalTransData.aspx", {
+        "FOTT": "CSV", "IsTransData": "1", "UnitId": "026"}, start, "毛豬")
+    out = []
+    for row in rows:
+        try:
+            heads = float(row.get("成交頭數-總數") or 0)
+            weight = float(row.get("成交頭數-平均重量") or 0)
+            d = parse_roc_compact(row["交易日期"])
+            if not (start <= d <= end): continue
+            out.append(_rec(d.isoformat(),
+                "HOG", "毛豬", "毛豬（活體）", (row.get("市場名稱") or "").strip(),
+                float(row.get("成交頭數-平均價格") or 0), heads * weight))
+        except (KeyError, ValueError):
+            continue
+    return out
+
+def fetch_poultry(session, start=None, end=None):
+    """家禽寬表 JSON：白肉雞/雞蛋產地價（元/台斤 -> 元/公斤 x1.6667）。"""
+    r = session.get(BASE_URL + "PoultryTransData.aspx", timeout=60)
+    r.raise_for_status()
+    data = r.json()
+    rows = data if isinstance(data, list) else next(v for v in data.values() if isinstance(v, list))
+    out = []
+    for row in rows:
+        try:
+            d = row["日期"].replace("/", "-")
+            if start and end and not (start.isoformat() <= d <= end.isoformat()):
+                continue
+            for col, name in [("白肉雞(2.0Kg以上)", "白肉雞（產地）"), ("雞蛋(產地)", "雞蛋（產地）")]:
+                price = float(row.get(col) or 0)
+                if price:
+                    out.append(_rec(d, "POULTRY", col, name, "產地", round(price * 1.6667, 1), 100000))
+        except (KeyError, ValueError):
+            continue
+    return out
+
+
+def _fetch_wide(session, endpoint, unit_id, col_map, start, end):
+    """家禽寬表通用抓取：col_map = [(欄位, 品名)]，元/台斤 -> 元/公斤。"""
+    r = session.get(BASE_URL + endpoint, params={"IsTransData": "1", "UnitId": unit_id}, timeout=60)
+    r.raise_for_status()
+    data = r.json()
+    rows = data if isinstance(data, list) else next(v for v in data.values() if isinstance(v, list))
+    out = []
+    for row in rows:
+        try:
+            d = row["日期"].replace("/", "-")
+            if start and end and not (start.isoformat() <= d <= end.isoformat()):
+                continue
+            for col, name in col_map:
+                try:
+                    price = float(row.get(col) or 0)
+                except ValueError:
+                    continue  # 休市等文字
+                if price:
+                    out.append(_rec(d, "POULTRY", col, name, "產地", round(price * 1.6667, 1), 100000))
+        except (KeyError, ValueError):
+            continue
+    return out
+
+def fetch_goose_duck(session, start=None, end=None):
+    return _fetch_wide(session, "PoultryTransGooseDuckData.aspx", "058",
+        [("肉鵝(白羅曼)", "肉鵝（產地）"), ("正番鴨(公)", "番鴨（產地）"),
+         ("土番鴨(75天)", "土番鴨（產地）"), ("鴨蛋(新蛋)(台南)", "鴨蛋（產地）")], start, end)
+
+def fetch_native_chicken(session, start=None, end=None):
+    return _fetch_wide(session, "PoultryTransLocalRedChickenData.aspx", "080",
+        [("紅羽土雞北區(公)", "紅羽土雞（產地）")], start, end)
+
+def fetch_meat_fish(session, start, end):
+    records = []
+    for label, fn in [("魚類", lambda: fetch_fish(session, start, end)),
+                      ("毛豬", lambda: fetch_hog(session, start, end)),
+                      ("家禽", lambda: fetch_poultry(session, start, end)),
+                      ("鴨鵝", lambda: fetch_goose_duck(session, start, end)),
+                      ("土雞", lambda: fetch_native_chicken(session, start, end))]:
+        print(f"{label}抓取中（{start} ~ {end}）…", flush=True)
+        try:
+            got = fn(); records.extend(got); print(f"{label}: {len(got)} 筆", flush=True)
+        except Exception as e:
+            print(f"{label} 抓取失敗（略過）: {e}", flush=True)
+    return records
+
 def init_db(path: Path = DB_PATH) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
@@ -284,6 +456,7 @@ def cmd_probe(client: MoaClient) -> int:
 def cmd_daily(client: MoaClient) -> int:
     today = date.today()
     records = normalize(client.fetch_range(today - timedelta(days=3), today))
+    records += fetch_meat_fish(client.session, today - timedelta(days=3), today)
     conn = init_db()
     n = upsert(conn, records)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -296,13 +469,30 @@ def cmd_backfill(client: MoaClient, days: int) -> int:
     today = date.today()
     conn = init_db()
     total = 0
-    start = today - timedelta(days=days)
+    range_start = today - timedelta(days=days)
+    start = range_start
     while start <= today:
         end = min(start + timedelta(days=6), today)
+        print(f"蔬果回補 {start} ~ {end} 抓取中…", flush=True)
         records = normalize(client.fetch_range(start, end))
         total += upsert(conn, records)
-        print(f"回補 {start} ~ {end}：{len(records)} 筆（累計 {total}）")
+        print(f"回補 {start} ~ {end}：{len(records)} 筆（累計 {total}）", flush=True)
         start = end + timedelta(days=1)
+    # 肉魚蛋整個區間只抓一次（舊版每週重抓全量，慢到像沒反應）
+    records = fetch_meat_fish(client.session, range_start, today)
+    total += upsert(conn, records)
+    print(f"肉魚蛋回補 {range_start} ~ {today}：{len(records)} 筆（累計 {total}）", flush=True)
+    return 0
+
+
+def cmd_backfill_meat_fish(client: MoaClient, days: int) -> int:
+    """只回補肉魚蛋。蔬果 90 天已在 DB 時用這個，不必重跑蔬果回補。"""
+    today = date.today()
+    start = today - timedelta(days=days)
+    records = fetch_meat_fish(client.session, start, today)
+    conn = init_db()
+    n = upsert(conn, records)
+    print(f"肉魚蛋回補完成：{n} 筆寫入 {DB_PATH}（{start} ~ {today}）", flush=True)
     return 0
 
 
@@ -330,7 +520,32 @@ def self_test() -> int:
     assert upsert(conn, records) == 2  # 冪等重跑
     count = conn.execute("SELECT COUNT(*) FROM wholesale_prices").fetchone()[0]
     assert count == 2, count
-    print("self-test OK：民國年轉換、別名歸一、休市標記、SQLite 冪等存檔皆通過")
+    assert roc_compact(date(2026, 12, 18)) == "1151218"
+    assert parse_roc_compact("1151218") == date(2026, 12, 18)
+
+    class FakeResp:
+        def __init__(self, text): self.content = text.encode("utf-8")
+        def raise_for_status(self): pass
+
+    class FakeSession:
+        """模擬農業部分頁：每頁 9999 筆、日期由新到舊，記錄被抓了幾頁。"""
+        def __init__(self): self.calls = 0
+        def get(self, url, params=None, timeout=None):
+            self.calls += 1
+            skip = params["$skip"]
+            lines = ["交易日期,品種代碼,魚貨名稱,市場名稱,上價,中價,下價,交易量,平均價"]
+            for i in range(9999):
+                d = date(2026, 12, 18) - timedelta(days=(skip + i) // 600)
+                lines.append(f"{roc_compact(d)},1011,吳郭魚,斗南,64.3,45.0,36.8,100,47.2")
+            return FakeResp("\n".join(lines))
+
+    fake = FakeSession()
+    fish = fetch_fish(fake, date(2026, 12, 18) - timedelta(days=90), date(2026, 12, 18))
+    # 90 天約需 6 頁（9999 筆≈16 天）；舊版無條件抓 20 頁，這裡必須明顯少於 20
+    assert fake.calls <= 7, fake.calls
+    assert fish and all("2026-09-19" <= r["trade_date"] <= "2026-12-18" for r in fish)
+    print("self-test OK：民國年轉換、別名歸一、休市標記、SQLite 冪等存檔、"
+          f"魚類分頁只抓 {fake.calls} 頁即涵蓋 90 天，皆通過")
     return 0
 
 
@@ -340,6 +555,8 @@ if __name__ == "__main__":
     ap.add_argument("--probe", action="store_true", help="參數組合探測（回傳0筆時用）")
     ap.add_argument("--daily", action="store_true", help="每日存檔（近4日寫入 SQLite）")
     ap.add_argument("--backfill", type=int, metavar="DAYS", help="回補過去 N 天歷史")
+    ap.add_argument("--backfill-meat-fish", type=int, metavar="DAYS",
+                    help="只回補過去 N 天肉魚蛋（蔬果已回補時用）")
     ap.add_argument("--self-test", action="store_true", help="離線自我測試")
     args = ap.parse_args()
     if args.self_test:
@@ -354,6 +571,8 @@ if __name__ == "__main__":
             sys.exit(cmd_daily(client))
         if args.backfill:
             sys.exit(cmd_backfill(client, args.backfill))
+        if args.backfill_meat_fish:
+            sys.exit(cmd_backfill_meat_fish(client, args.backfill_meat_fish))
     except requests.exceptions.RequestException as e:
         print(f"抓取失敗：{e.__class__.__name__}。data.moa.gov.tw 對部分海外/機房 IP "
               "會拒絕連線，請改在台灣網路環境（本機）重跑；這不代表資料集下架。",
