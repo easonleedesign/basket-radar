@@ -27,38 +27,38 @@
       "recent_price": 33.6,
       "baseline_median": 81.8,
       "cheap_index": 0.411,
-      "wow_change_pct": 38.8,
-      "recent_volume_kg": 681790,
+      "wow_change_pct": 38.9,
+      "recent_volume_kg": 688053,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
       "crop": "小番茄",
-      "recent_price": 65.2,
+      "recent_price": 65.1,
       "baseline_median": 103.2,
-      "cheap_index": 0.632,
-      "wow_change_pct": -7.6,
-      "recent_volume_kg": 625330,
+      "cheap_index": 0.631,
+      "wow_change_pct": -7.7,
+      "recent_volume_kg": 646630,
       "recent_days": 7,
       "baseline_days": 87
     },
     {
       "crop": "蓮霧",
-      "recent_price": 77.3,
+      "recent_price": 77.4,
       "baseline_median": 119.2,
       "cheap_index": 0.649,
-      "wow_change_pct": -8.6,
-      "recent_volume_kg": 400265,
+      "wow_change_pct": -8.5,
+      "recent_volume_kg": 405515,
       "recent_days": 7,
       "baseline_days": 85
     },
     {
       "crop": "甜椒",
-      "recent_price": 40.1,
+      "recent_price": 40.0,
       "baseline_median": 60.8,
-      "cheap_index": 0.66,
-      "wow_change_pct": 2.2,
-      "recent_volume_kg": 369222,
+      "cheap_index": 0.658,
+      "wow_change_pct": 1.9,
+      "recent_volume_kg": 373252,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -76,19 +76,19 @@
       "crop": "辣椒",
       "recent_price": 56.3,
       "baseline_median": 80.6,
-      "cheap_index": 0.699,
+      "cheap_index": 0.698,
       "wow_change_pct": -2.5,
-      "recent_volume_kg": 107444,
+      "recent_volume_kg": 110094,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
       "crop": "柑橘",
-      "recent_price": 45.2,
+      "recent_price": 43.7,
       "baseline_median": 62.5,
-      "cheap_index": 0.724,
-      "wow_change_pct": -9.0,
-      "recent_volume_kg": 51596,
+      "cheap_index": 0.699,
+      "wow_change_pct": -12.1,
+      "recent_volume_kg": 55846,
       "recent_days": 6,
       "baseline_days": 77
     },
@@ -128,9 +128,19 @@
       "baseline_median": 547.0,
       "cheap_index": 0.761,
       "wow_change_pct": -9.5,
-      "recent_volume_kg": 202829,
+      "recent_volume_kg": 205229,
       "recent_days": 7,
       "baseline_days": 52
+    },
+    {
+      "crop": "椰子",
+      "recent_price": 13.1,
+      "baseline_median": 16.9,
+      "cheap_index": 0.778,
+      "wow_change_pct": -11.8,
+      "recent_volume_kg": 47316,
+      "recent_days": 7,
+      "baseline_days": 87
     },
     {
       "crop": "透抽(凍)",
@@ -144,23 +154,13 @@
     },
     {
       "crop": "茄子",
-      "recent_price": 29.4,
+      "recent_price": 29.3,
       "baseline_median": 37.2,
-      "cheap_index": 0.79,
-      "wow_change_pct": 25.6,
-      "recent_volume_kg": 302912,
+      "cheap_index": 0.787,
+      "wow_change_pct": 25.1,
+      "recent_volume_kg": 306662,
       "recent_days": 7,
       "baseline_days": 88
-    },
-    {
-      "crop": "椰子",
-      "recent_price": 13.4,
-      "baseline_median": 16.9,
-      "cheap_index": 0.792,
-      "wow_change_pct": -10.2,
-      "recent_volume_kg": 43666,
-      "recent_days": 7,
-      "baseline_days": 87
     },
     {
       "crop": "魷魚",
@@ -173,16 +173,6 @@
       "baseline_days": 55
     },
     {
-      "crop": "棗子",
-      "recent_price": 80.6,
-      "baseline_median": 98.1,
-      "cheap_index": 0.822,
-      "wow_change_pct": -13.5,
-      "recent_volume_kg": 234660,
-      "recent_days": 7,
-      "baseline_days": 33
-    },
-    {
       "crop": "冬瓜",
       "recent_price": 15.1,
       "baseline_median": 18.3,
@@ -193,12 +183,22 @@
       "baseline_days": 87
     },
     {
+      "crop": "棗子",
+      "recent_price": 80.8,
+      "baseline_median": 98.1,
+      "cheap_index": 0.824,
+      "wow_change_pct": -13.3,
+      "recent_volume_kg": 241210,
+      "recent_days": 7,
+      "baseline_days": 33
+    },
+    {
       "crop": "青花苔",
-      "recent_price": 49.7,
+      "recent_price": 49.5,
       "baseline_median": 59.9,
-      "cheap_index": 0.829,
-      "wow_change_pct": 18.5,
-      "recent_volume_kg": 444896,
+      "cheap_index": 0.827,
+      "wow_change_pct": 18.2,
+      "recent_volume_kg": 448346,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -218,7 +218,17 @@
       "baseline_median": 25.2,
       "cheap_index": 0.832,
       "wow_change_pct": -7.5,
-      "recent_volume_kg": 229151,
+      "recent_volume_kg": 238501,
+      "recent_days": 7,
+      "baseline_days": 87
+    },
+    {
+      "crop": "葡萄",
+      "recent_price": 105.8,
+      "baseline_median": 127.0,
+      "cheap_index": 0.833,
+      "wow_change_pct": 3.2,
+      "recent_volume_kg": 367351,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -227,8 +237,8 @@
       "recent_price": 24.3,
       "baseline_median": 29.1,
       "cheap_index": 0.835,
-      "wow_change_pct": -3.9,
-      "recent_volume_kg": 449929,
+      "wow_change_pct": -4.0,
+      "recent_volume_kg": 452679,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -238,17 +248,7 @@
       "baseline_median": 30.8,
       "cheap_index": 0.838,
       "wow_change_pct": -5.9,
-      "recent_volume_kg": 408086,
-      "recent_days": 7,
-      "baseline_days": 87
-    },
-    {
-      "crop": "葡萄",
-      "recent_price": 106.3,
-      "baseline_median": 127.0,
-      "cheap_index": 0.838,
-      "wow_change_pct": 3.8,
-      "recent_volume_kg": 357901,
+      "recent_volume_kg": 417736,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -259,6 +259,16 @@
       "cheap_index": 0.839,
       "wow_change_pct": 0.8,
       "recent_volume_kg": 83467,
+      "recent_days": 7,
+      "baseline_days": 87
+    },
+    {
+      "crop": "百香果",
+      "recent_price": 51.4,
+      "baseline_median": 61.2,
+      "cheap_index": 0.84,
+      "wow_change_pct": -4.8,
+      "recent_volume_kg": 291519,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -283,22 +293,12 @@
       "baseline_days": 56
     },
     {
-      "crop": "百香果",
-      "recent_price": 51.7,
-      "baseline_median": 61.2,
-      "cheap_index": 0.844,
-      "wow_change_pct": -4.4,
-      "recent_volume_kg": 283269,
-      "recent_days": 7,
-      "baseline_days": 87
-    },
-    {
       "crop": "青蔥",
-      "recent_price": 45.7,
+      "recent_price": 45.8,
       "baseline_median": 53.9,
       "cheap_index": 0.849,
       "wow_change_pct": 1.5,
-      "recent_volume_kg": 469354,
+      "recent_volume_kg": 472104,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -306,29 +306,39 @@
       "crop": "紅蘿蔔",
       "recent_price": 22.9,
       "baseline_median": 26.9,
-      "cheap_index": 0.853,
-      "wow_change_pct": -10.9,
-      "recent_volume_kg": 753241,
+      "cheap_index": 0.851,
+      "wow_change_pct": -11.2,
+      "recent_volume_kg": 760141,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
       "crop": "地瓜",
-      "recent_price": 17.4,
+      "recent_price": 17.3,
       "baseline_median": 20.1,
-      "cheap_index": 0.865,
-      "wow_change_pct": -10.8,
-      "recent_volume_kg": 550562,
+      "cheap_index": 0.863,
+      "wow_change_pct": -11.1,
+      "recent_volume_kg": 555962,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
+      "crop": "苦瓜",
+      "recent_price": 43.8,
+      "baseline_median": 50.2,
+      "cheap_index": 0.873,
+      "wow_change_pct": 8.9,
+      "recent_volume_kg": 340749,
+      "recent_days": 7,
+      "baseline_days": 87
+    },
+    {
       "crop": "老薑",
-      "recent_price": 76.5,
+      "recent_price": 76.6,
       "baseline_median": 87.7,
       "cheap_index": 0.873,
-      "wow_change_pct": 7.1,
-      "recent_volume_kg": 158004,
+      "wow_change_pct": 7.2,
+      "recent_volume_kg": 160654,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -343,16 +353,6 @@
       "baseline_days": 82
     },
     {
-      "crop": "苦瓜",
-      "recent_price": 43.9,
-      "baseline_median": 50.2,
-      "cheap_index": 0.875,
-      "wow_change_pct": 9.2,
-      "recent_volume_kg": 337999,
-      "recent_days": 7,
-      "baseline_days": 87
-    },
-    {
       "crop": "薯蕷",
       "recent_price": 58.7,
       "baseline_median": 66.7,
@@ -364,11 +364,11 @@
     },
     {
       "crop": "釋迦",
-      "recent_price": 64.4,
+      "recent_price": 64.6,
       "baseline_median": 72.2,
-      "cheap_index": 0.892,
-      "wow_change_pct": 3.2,
-      "recent_volume_kg": 124627,
+      "cheap_index": 0.894,
+      "wow_change_pct": 3.4,
+      "recent_volume_kg": 125827,
       "recent_days": 7,
       "baseline_days": 84
     },
@@ -414,31 +414,31 @@
     },
     {
       "crop": "草莓",
-      "recent_price": 193.3,
+      "recent_price": 191.8,
       "baseline_median": 208.1,
-      "cheap_index": 0.929,
-      "wow_change_pct": 0.8,
-      "recent_volume_kg": 53332,
+      "cheap_index": 0.922,
+      "wow_change_pct": 0.0,
+      "recent_volume_kg": 55782,
       "recent_days": 6,
       "baseline_days": 71
     },
     {
-      "crop": "木瓜",
-      "recent_price": 43.1,
-      "baseline_median": 46.0,
-      "cheap_index": 0.938,
-      "wow_change_pct": -14.1,
-      "recent_volume_kg": 446073,
+      "crop": "大蒜",
+      "recent_price": 95.0,
+      "baseline_median": 101.7,
+      "cheap_index": 0.934,
+      "wow_change_pct": -4.7,
+      "recent_volume_kg": 181900,
       "recent_days": 7,
       "baseline_days": 87
     },
     {
-      "crop": "大蒜",
-      "recent_price": 95.5,
-      "baseline_median": 101.7,
-      "cheap_index": 0.939,
-      "wow_change_pct": -4.2,
-      "recent_volume_kg": 178430,
+      "crop": "木瓜",
+      "recent_price": 43.0,
+      "baseline_median": 46.0,
+      "cheap_index": 0.935,
+      "wow_change_pct": -14.4,
+      "recent_volume_kg": 459573,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -468,7 +468,7 @@
       "baseline_median": 13.1,
       "cheap_index": 0.95,
       "wow_change_pct": 5.0,
-      "recent_volume_kg": 1547901,
+      "recent_volume_kg": 1551847,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -483,16 +483,6 @@
       "baseline_days": 88
     },
     {
-      "crop": "水梨",
-      "recent_price": 55.1,
-      "baseline_median": 57.4,
-      "cheap_index": 0.959,
-      "wow_change_pct": 21.6,
-      "recent_volume_kg": 232109,
-      "recent_days": 7,
-      "baseline_days": 88
-    },
-    {
       "crop": "加州鱸",
       "recent_price": 116.9,
       "baseline_median": 121.9,
@@ -501,6 +491,26 @@
       "recent_volume_kg": 12764,
       "recent_days": 6,
       "baseline_days": 56
+    },
+    {
+      "crop": "水梨",
+      "recent_price": 55.1,
+      "baseline_median": 57.4,
+      "cheap_index": 0.96,
+      "wow_change_pct": 21.7,
+      "recent_volume_kg": 237159,
+      "recent_days": 7,
+      "baseline_days": 88
+    },
+    {
+      "crop": "奇異果",
+      "recent_price": 106.9,
+      "baseline_median": 111.2,
+      "cheap_index": 0.962,
+      "wow_change_pct": 5.5,
+      "recent_volume_kg": 114494,
+      "recent_days": 7,
+      "baseline_days": 87
     },
     {
       "crop": "藍莓",
@@ -513,22 +523,12 @@
       "baseline_days": 76
     },
     {
-      "crop": "奇異果",
-      "recent_price": 107.7,
-      "baseline_median": 111.2,
-      "cheap_index": 0.969,
-      "wow_change_pct": 6.3,
-      "recent_volume_kg": 109944,
-      "recent_days": 7,
-      "baseline_days": 87
-    },
-    {
       "crop": "芋",
       "recent_price": 31.5,
       "baseline_median": 32.5,
-      "cheap_index": 0.97,
-      "wow_change_pct": -0.5,
-      "recent_volume_kg": 255060,
+      "cheap_index": 0.969,
+      "wow_change_pct": -0.6,
+      "recent_volume_kg": 258810,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -573,6 +573,16 @@
       "baseline_days": 56
     },
     {
+      "crop": "芹菜",
+      "recent_price": 43.4,
+      "baseline_median": 43.8,
+      "cheap_index": 0.991,
+      "wow_change_pct": 3.6,
+      "recent_volume_kg": 261699,
+      "recent_days": 7,
+      "baseline_days": 88
+    },
+    {
       "crop": "石斑魚",
       "recent_price": 365.4,
       "baseline_median": 368.6,
@@ -601,16 +611,6 @@
       "recent_volume_kg": 5048,
       "recent_days": 6,
       "baseline_days": 56
-    },
-    {
-      "crop": "芹菜",
-      "recent_price": 43.6,
-      "baseline_median": 43.8,
-      "cheap_index": 0.995,
-      "wow_change_pct": 4.0,
-      "recent_volume_kg": 258243,
-      "recent_days": 7,
-      "baseline_days": 88
     },
     {
       "crop": "落花生",
@@ -694,11 +694,11 @@
     },
     {
       "crop": "油菜",
-      "recent_price": 24.5,
+      "recent_price": 24.3,
       "baseline_median": 24.3,
-      "cheap_index": 1.011,
-      "wow_change_pct": -2.0,
-      "recent_volume_kg": 229908,
+      "cheap_index": 1.004,
+      "wow_change_pct": -2.7,
+      "recent_volume_kg": 232358,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -706,9 +706,9 @@
       "crop": "椪柑",
       "recent_price": 44.1,
       "baseline_median": 43.4,
-      "cheap_index": 1.015,
-      "wow_change_pct": -7.6,
-      "recent_volume_kg": 863543,
+      "cheap_index": 1.016,
+      "wow_change_pct": -7.5,
+      "recent_volume_kg": 873293,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -756,9 +756,19 @@
       "crop": "南瓜",
       "recent_price": 27.6,
       "baseline_median": 26.9,
-      "cheap_index": 1.025,
-      "wow_change_pct": 15.7,
-      "recent_volume_kg": 493202,
+      "cheap_index": 1.024,
+      "wow_change_pct": 15.6,
+      "recent_volume_kg": 500602,
+      "recent_days": 7,
+      "baseline_days": 87
+    },
+    {
+      "crop": "蘋果",
+      "recent_price": 103.0,
+      "baseline_median": 100.3,
+      "cheap_index": 1.027,
+      "wow_change_pct": 1.4,
+      "recent_volume_kg": 502614,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -784,11 +794,11 @@
     },
     {
       "crop": "菠菜",
-      "recent_price": 54.3,
+      "recent_price": 54.2,
       "baseline_median": 52.4,
-      "cheap_index": 1.035,
-      "wow_change_pct": 0.1,
-      "recent_volume_kg": 462228,
+      "cheap_index": 1.033,
+      "wow_change_pct": -0.0,
+      "recent_volume_kg": 465678,
       "recent_days": 7,
       "baseline_days": 85
     },
@@ -801,16 +811,6 @@
       "recent_volume_kg": 25519,
       "recent_days": 6,
       "baseline_days": 56
-    },
-    {
-      "crop": "蘋果",
-      "recent_price": 103.9,
-      "baseline_median": 100.3,
-      "cheap_index": 1.036,
-      "wow_change_pct": 2.4,
-      "recent_volume_kg": 488314,
-      "recent_days": 7,
-      "baseline_days": 87
     },
     {
       "crop": "土番鴨（產地）",
@@ -863,6 +863,26 @@
       "baseline_days": 85
     },
     {
+      "crop": "芥菜",
+      "recent_price": 24.6,
+      "baseline_median": 23.4,
+      "cheap_index": 1.051,
+      "wow_change_pct": 3.6,
+      "recent_volume_kg": 470825,
+      "recent_days": 7,
+      "baseline_days": 87
+    },
+    {
+      "crop": "葡萄柚",
+      "recent_price": 22.6,
+      "baseline_median": 21.4,
+      "cheap_index": 1.053,
+      "wow_change_pct": 9.2,
+      "recent_volume_kg": 28560,
+      "recent_days": 7,
+      "baseline_days": 86
+    },
+    {
       "crop": "其他菇類",
       "recent_price": 75.1,
       "baseline_median": 71.3,
@@ -873,22 +893,12 @@
       "baseline_days": 76
     },
     {
-      "crop": "芥菜",
-      "recent_price": 24.7,
-      "baseline_median": 23.4,
-      "cheap_index": 1.055,
-      "wow_change_pct": 4.0,
-      "recent_volume_kg": 467375,
-      "recent_days": 7,
-      "baseline_days": 87
-    },
-    {
       "crop": "紅龍果",
       "recent_price": 50.3,
       "baseline_median": 47.6,
-      "cheap_index": 1.057,
-      "wow_change_pct": 0.7,
-      "recent_volume_kg": 378384,
+      "cheap_index": 1.056,
+      "wow_change_pct": 0.6,
+      "recent_volume_kg": 395784,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -896,31 +906,21 @@
       "crop": "青江菜",
       "recent_price": 32.7,
       "baseline_median": 30.9,
-      "cheap_index": 1.059,
-      "wow_change_pct": -5.4,
-      "recent_volume_kg": 315775,
+      "cheap_index": 1.058,
+      "wow_change_pct": -5.5,
+      "recent_volume_kg": 319225,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
       "crop": "芭樂",
-      "recent_price": 52.4,
+      "recent_price": 52.5,
       "baseline_median": 49.4,
-      "cheap_index": 1.061,
-      "wow_change_pct": 6.1,
-      "recent_volume_kg": 657940,
+      "cheap_index": 1.062,
+      "wow_change_pct": 6.2,
+      "recent_volume_kg": 668240,
       "recent_days": 7,
       "baseline_days": 87
-    },
-    {
-      "crop": "小白菜",
-      "recent_price": 27.3,
-      "baseline_median": 25.7,
-      "cheap_index": 1.062,
-      "wow_change_pct": 5.6,
-      "recent_volume_kg": 566739,
-      "recent_days": 7,
-      "baseline_days": 88
     },
     {
       "crop": "其他蟹類",
@@ -931,6 +931,16 @@
       "recent_volume_kg": 805,
       "recent_days": 7,
       "baseline_days": 53
+    },
+    {
+      "crop": "小白菜",
+      "recent_price": 27.3,
+      "baseline_median": 25.7,
+      "cheap_index": 1.065,
+      "wow_change_pct": 5.9,
+      "recent_volume_kg": 572939,
+      "recent_days": 7,
+      "baseline_days": 88
     },
     {
       "crop": "大心菜",
@@ -953,22 +963,12 @@
       "baseline_days": 33
     },
     {
-      "crop": "葡萄柚",
-      "recent_price": 22.9,
-      "baseline_median": 21.4,
-      "cheap_index": 1.07,
-      "wow_change_pct": 10.9,
-      "recent_volume_kg": 27060,
-      "recent_days": 7,
-      "baseline_days": 86
-    },
-    {
       "crop": "高麗菜",
-      "recent_price": 30.6,
+      "recent_price": 30.5,
       "baseline_median": 28.5,
-      "cheap_index": 1.072,
-      "wow_change_pct": 12.9,
-      "recent_volume_kg": 3644482,
+      "cheap_index": 1.071,
+      "wow_change_pct": 12.7,
+      "recent_volume_kg": 3666688,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -983,16 +983,6 @@
       "baseline_days": 60
     },
     {
-      "crop": "敏豆",
-      "recent_price": 92.3,
-      "baseline_median": 85.2,
-      "cheap_index": 1.083,
-      "wow_change_pct": 18.5,
-      "recent_volume_kg": 174800,
-      "recent_days": 7,
-      "baseline_days": 88
-    },
-    {
       "crop": "肉魚(凍)",
       "recent_price": 109.8,
       "baseline_median": 101.3,
@@ -1001,6 +991,26 @@
       "recent_volume_kg": 2966,
       "recent_days": 7,
       "baseline_days": 53
+    },
+    {
+      "crop": "敏豆",
+      "recent_price": 92.4,
+      "baseline_median": 85.2,
+      "cheap_index": 1.085,
+      "wow_change_pct": 18.7,
+      "recent_volume_kg": 177450,
+      "recent_days": 7,
+      "baseline_days": 88
+    },
+    {
+      "crop": "佛利蒙柑",
+      "recent_price": 44.2,
+      "baseline_median": 40.7,
+      "cheap_index": 1.087,
+      "wow_change_pct": -4.6,
+      "recent_volume_kg": 55140,
+      "recent_days": 6,
+      "baseline_days": 76
     },
     {
       "crop": "甘蔗",
@@ -1063,16 +1073,6 @@
       "baseline_days": 56
     },
     {
-      "crop": "佛利蒙柑",
-      "recent_price": 45.0,
-      "baseline_median": 40.7,
-      "cheap_index": 1.106,
-      "wow_change_pct": -3.0,
-      "recent_volume_kg": 52390,
-      "recent_days": 6,
-      "baseline_days": 76
-    },
-    {
       "crop": "萵苣",
       "recent_price": 38.5,
       "baseline_median": 34.8,
@@ -1094,11 +1094,11 @@
     },
     {
       "crop": "酪梨",
-      "recent_price": 64.0,
+      "recent_price": 63.7,
       "baseline_median": 57.0,
-      "cheap_index": 1.122,
-      "wow_change_pct": 4.9,
-      "recent_volume_kg": 94696,
+      "cheap_index": 1.117,
+      "wow_change_pct": 4.3,
+      "recent_volume_kg": 99946,
       "recent_days": 7,
       "baseline_days": 86
     },
@@ -1116,9 +1116,9 @@
       "crop": "花椰菜",
       "recent_price": 34.9,
       "baseline_median": 31.0,
-      "cheap_index": 1.125,
-      "wow_change_pct": 29.0,
-      "recent_volume_kg": 552922,
+      "cheap_index": 1.124,
+      "wow_change_pct": 28.9,
+      "recent_volume_kg": 556694,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -1133,6 +1133,16 @@
       "baseline_days": 56
     },
     {
+      "crop": "玉米",
+      "recent_price": 27.9,
+      "baseline_median": 24.6,
+      "cheap_index": 1.134,
+      "wow_change_pct": 36.9,
+      "recent_volume_kg": 885844,
+      "recent_days": 7,
+      "baseline_days": 88
+    },
+    {
       "crop": "鮭魚頭/尾凍",
       "recent_price": 42.6,
       "baseline_median": 37.5,
@@ -1141,16 +1151,6 @@
       "recent_volume_kg": 2102,
       "recent_days": 6,
       "baseline_days": 53
-    },
-    {
-      "crop": "玉米",
-      "recent_price": 28.0,
-      "baseline_median": 24.6,
-      "cheap_index": 1.136,
-      "wow_change_pct": 37.0,
-      "recent_volume_kg": 882394,
-      "recent_days": 7,
-      "baseline_days": 88
     },
     {
       "crop": "珍珠龍膽/龍虎斑",
@@ -1183,6 +1183,16 @@
       "baseline_days": 53
     },
     {
+      "crop": "柿子",
+      "recent_price": 96.2,
+      "baseline_median": 82.9,
+      "cheap_index": 1.16,
+      "wow_change_pct": -9.6,
+      "recent_volume_kg": 147653,
+      "recent_days": 7,
+      "baseline_days": 88
+    },
+    {
       "crop": "（日本）白帶魚凍",
       "recent_price": 135.1,
       "baseline_median": 116.3,
@@ -1191,16 +1201,6 @@
       "recent_volume_kg": 6177,
       "recent_days": 6,
       "baseline_days": 56
-    },
-    {
-      "crop": "柿子",
-      "recent_price": 97.0,
-      "baseline_median": 82.9,
-      "cheap_index": 1.17,
-      "wow_change_pct": -8.8,
-      "recent_volume_kg": 142403,
-      "recent_days": 7,
-      "baseline_days": 88
     },
     {
       "crop": "茭白筍",
@@ -1224,11 +1224,11 @@
     },
     {
       "crop": "洋香瓜",
-      "recent_price": 45.9,
+      "recent_price": 46.2,
       "baseline_median": 39.0,
-      "cheap_index": 1.176,
-      "wow_change_pct": 7.2,
-      "recent_volume_kg": 242220,
+      "cheap_index": 1.183,
+      "wow_change_pct": 7.8,
+      "recent_volume_kg": 246470,
       "recent_days": 6,
       "baseline_days": 87
     },
@@ -1256,19 +1256,19 @@
       "crop": "大白菜",
       "recent_price": 23.2,
       "baseline_median": 19.2,
-      "cheap_index": 1.211,
-      "wow_change_pct": 35.7,
-      "recent_volume_kg": 1308369,
+      "cheap_index": 1.209,
+      "wow_change_pct": 35.5,
+      "recent_volume_kg": 1315979,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
       "crop": "西瓜",
-      "recent_price": 19.1,
+      "recent_price": 19.2,
       "baseline_median": 15.7,
-      "cheap_index": 1.216,
-      "wow_change_pct": 8.3,
-      "recent_volume_kg": 133243,
+      "cheap_index": 1.222,
+      "wow_change_pct": 8.9,
+      "recent_volume_kg": 134843,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -1294,11 +1294,11 @@
     },
     {
       "crop": "茂谷柑",
-      "recent_price": 41.1,
+      "recent_price": 41.2,
       "baseline_median": 32.3,
-      "cheap_index": 1.273,
-      "wow_change_pct": 16.5,
-      "recent_volume_kg": 107679,
+      "cheap_index": 1.275,
+      "wow_change_pct": 16.7,
+      "recent_volume_kg": 113129,
       "recent_days": 7,
       "baseline_days": 29
     },
@@ -1306,9 +1306,9 @@
       "crop": "甘薯葉",
       "recent_price": 33.7,
       "baseline_median": 26.3,
-      "cheap_index": 1.281,
-      "wow_change_pct": 52.0,
-      "recent_volume_kg": 216919,
+      "cheap_index": 1.282,
+      "wow_change_pct": 52.1,
+      "recent_volume_kg": 220769,
       "recent_days": 6,
       "baseline_days": 80
     },
@@ -1334,11 +1334,11 @@
     },
     {
       "crop": "香蕉",
-      "recent_price": 46.6,
+      "recent_price": 46.7,
       "baseline_median": 34.6,
-      "cheap_index": 1.347,
-      "wow_change_pct": 6.3,
-      "recent_volume_kg": 433756,
+      "cheap_index": 1.348,
+      "wow_change_pct": 6.4,
+      "recent_volume_kg": 445754,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -1356,19 +1356,19 @@
       "crop": "芥藍菜",
       "recent_price": 63.5,
       "baseline_median": 45.9,
-      "cheap_index": 1.384,
+      "cheap_index": 1.383,
       "wow_change_pct": 21.8,
-      "recent_volume_kg": 129419,
+      "recent_volume_kg": 129517,
       "recent_days": 7,
       "baseline_days": 88
     },
     {
       "crop": "空心菜",
-      "recent_price": 52.5,
+      "recent_price": 52.9,
       "baseline_median": 37.8,
-      "cheap_index": 1.39,
-      "wow_change_pct": 17.1,
-      "recent_volume_kg": 150576,
+      "cheap_index": 1.401,
+      "wow_change_pct": 18.0,
+      "recent_volume_kg": 152226,
       "recent_days": 7,
       "baseline_days": 87
     },
@@ -1394,11 +1394,11 @@
     },
     {
       "crop": "小黃瓜",
-      "recent_price": 61.3,
+      "recent_price": 61.1,
       "baseline_median": 40.8,
-      "cheap_index": 1.502,
-      "wow_change_pct": 11.4,
-      "recent_volume_kg": 544505,
+      "cheap_index": 1.498,
+      "wow_change_pct": 11.1,
+      "recent_volume_kg": 550897,
       "recent_days": 7,
       "baseline_days": 88
     },
@@ -1413,6 +1413,16 @@
       "baseline_days": 76
     },
     {
+      "crop": "雜柑",
+      "recent_price": 85.9,
+      "baseline_median": 53.8,
+      "cheap_index": 1.597,
+      "wow_change_pct": 1.6,
+      "recent_volume_kg": 92036,
+      "recent_days": 7,
+      "baseline_days": 87
+    },
+    {
       "crop": "九層塔",
       "recent_price": 71.9,
       "baseline_median": 44.7,
@@ -1421,16 +1431,6 @@
       "recent_volume_kg": 37351,
       "recent_days": 6,
       "baseline_days": 80
-    },
-    {
-      "crop": "雜柑",
-      "recent_price": 87.1,
-      "baseline_median": 53.8,
-      "cheap_index": 1.619,
-      "wow_change_pct": 3.0,
-      "recent_volume_kg": 89036,
-      "recent_days": 7,
-      "baseline_days": 87
     },
     {
       "crop": "絲瓜",
